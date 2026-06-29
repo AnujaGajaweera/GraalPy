@@ -1,0 +1,38 @@
+plugins {
+    // inherited from root
+}
+
+base {
+    archivesName = project.example_mod_archives_name
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "graalpy_example_hello_block" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    // ── graalpy-core API (compile-time only) ───────────────────────────────
+    // `modCompileOnly` gives us GraalPyApi at compile time so Java code in
+    // this mod can call GraalPyApi.getInstance() if needed.
+    // At runtime graalpy-core is loaded independently by Fabric — it is NOT
+    // bundled here. This is the entire point of Phase 1: zero Truffle runtime
+    // in the example mod jar.
+    modCompileOnly project(path: ':graalpy-core', configuration: 'namedElements')
+}
+
+processResources {
+    def props = [version: project.version, mod_id: "graalpy_example_hello_block"]
+    inputs.properties props
+    filesMatching("fabric.mod.json") { expand props }
+}
+
+jar {
+    from("LICENSE") { rename { "LICENSE_${project.name}" } }
+}

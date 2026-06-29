@@ -1,0 +1,25 @@
+# graalpy.mod.toml — placed at the ROOT of your mod jar (same level as fabric.mod.json)
+# GraalPy discovers this file via FabricLoader's ModContainer.findPath("graalpy.mod.toml").
+#
+# This file is the only addition needed on top of a normal Fabric mod to make
+# it a Python mod. No Truffle runtime is bundled — GraalPy provides that.
+
+[mod]
+id          = "graalpy_example_hello_block"
+name        = "GraalPy Example — Hello Block"
+version     = "0.1.0"
+description = "A custom block registered entirely from Python. Proves zero Truffle runtime is needed in this jar."
+authors     = ["Anuja"]
+
+# Entry-point script filename (relative to python_root).
+main        = "main.py"
+
+# Classpath-relative directory where this mod's Python files live.
+# GraalPy adds this to sys.path so relative imports (import hello_block) work.
+# Defaults to "graalpy/mods/<id>/" if omitted — explicit here for clarity.
+python_root = "graalpy/mods/graalpy_example_hello_block/"
+
+[dependencies]
+# Other Python mod IDs that must be loaded before this one.
+# Topologically sorted by GraalPy's PythonModLoader before any mods load.
+python_mods = []

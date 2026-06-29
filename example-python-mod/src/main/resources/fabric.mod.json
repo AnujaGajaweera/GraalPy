@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "graalpy_example_hello_block",
+  "version": "${version}",
+  "name": "GraalPy Example — Hello Block",
+  "description": "Example Python mod demonstrating a custom block registered entirely from Python. Ships ZERO Truffle runtime — depends on graalpy-core for that.",
+  "authors": [
+    "Anuja"
+  ],
+  "contact": {
+    "sources": "https://github.com/your-username/graalpy"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.graalpy.example.ExampleHelloBlockMod"
+    ],
+    "client": [
+      "dev.graalpy.example.client.ExampleHelloBlockClient"
+    ]
+  },
+  "mixins": [
+    "graalpy_example_hello_block.mixins.json",
+    {
+      "config": "graalpy_example_hello_block.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.1.2",
+    "java": ">=21",
+    "fabric-api": "*",
+    "graalpy": "*"
+  }
+}

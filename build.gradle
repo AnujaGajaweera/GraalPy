@@ -1,0 +1,35 @@
+// Root build.gradle — shared config, subprojects inherit this.
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+    // maven-publish is a core Gradle plugin — always on the buildscript classpath;
+    // the 'apply false' form is not valid for core plugins. Subprojects apply it
+    // individually via `apply plugin: 'maven-publish'` in the subprojects block below.
+}
+
+subprojects {
+    apply plugin: 'net.fabricmc.fabric-loom'
+    apply plugin: 'maven-publish'
+
+    version = project.mod_version
+    group   = project.maven_group
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${project.minecraft_version}"
+        modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        it.options.release = 21
+    }
+
+    java {
+        withSourcesJar()
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+}

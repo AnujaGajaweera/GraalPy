@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "graalpy",
+  "version": "${version}",
+  "name": "GraalPy",
+  "description": "Shared Truffle Python runtime for Minecraft Fabric. Lets other mods write gameplay logic in Python without bundling a runtime themselves.",
+  "authors": [
+    "Anuja"
+  ],
+  "contact": {
+    "sources": "https://github.com/your-username/graalpy"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.graalpy.core.GraalPyMod"
+    ],
+    "client": [
+      "dev.graalpy.core.client.GraalPyCoreClient"
+    ]
+  },
+  "mixins": [
+    "graalpy.mixins.json",
+    {
+      "config": "graalpy.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.1.2",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

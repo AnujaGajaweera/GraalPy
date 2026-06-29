@@ -1,0 +1,51 @@
+plugins {
+    // inherited from root: loom + maven-publish
+}
+
+base {
+    archivesName = project.graalpy_core_archives_name
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "graalpy" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    // ── Truffle Python runtime (GraalVM Community, UPL license) ──────────────
+    // Plain Maven Central artifacts — no custom GraalVM JDK required.
+    // `implementation` makes them visible at compile time in this subproject.
+    // `include` nests them into the graalpy-core output jar so downstream
+    //  Python-mod jars need ZERO runtime of their own (Phase 1 goal).
+    implementation "org.graalvm.polyglot:polyglot:${project.graalvm_version}"
+    implementation "org.graalvm.polyglot:python-community:${project.graalvm_version}"
+    include         "org.graalvm.polyglot:polyglot:${project.graalvm_version}"
+    include         "org.graalvm.polyglot:python-community:${project.graalvm_version}"
+
+    // ── TOML parser for graalpy.mod.toml ─────────────────────────────────────
+    // toml4j is MIT-licensed; small, no transitive deps.
+    implementation "com.moandjiezana.toml:toml4j:${project.toml4j_version}"
+    include        "com.moandjiezana.toml:toml4j:${project.toml4j_version}"
+}
+
+processResources {
+    def props = [version: project.version, mod_id: "graalpy"]
+    inputs.properties props
+    filesMatching("fabric.mod.json") { expand props }
+}
+
+jar {
+    from("LICENSE") { rename { "LICENSE_${project.name}" } }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) { from components.java }
+    }
+}
